@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo Huancayo - Ciudad Incontrastable</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar glass">
+  <h1 class="logo">
+  <a href="index.html" class="logo-link">Turismo Huancayo</a>
+</h1>
+
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="lugares.html">Lugares</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><button id="btnCarrito" class="btn-icon">🛒</button></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h2>Huancayo, Ciudad Incontrastable</h2>
+    <p>Descubre los paisajes, cultura y magia del Valle del Mantaro.</p>
+    <a href="lugares.html" class="btn-primary">Explorar lugares</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="title">Lugares Recomendados</h2>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="img/torre-torre.png">
+      <h3>Torre Torre</h3>
+      <p>Formaciones naturales únicas en el continente.</p>
+    </div>
+    <div class="card">
+      <img src="img/huaytapallana.png">
+      <h3>Nevado Huaytapallana</h3>
+      <p>Reserva paisajística y ruta de trekking.</p>
+    </div>
+    <div class="card">
+      <img src="img/warivilca.jpg">
+      <h3>Wariwillka</h3>
+      <p>Centro ceremonial y baños sagrados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="title">Galería Turística</h2>
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="img/torre-torre.png"></div>
+      <div class="swiper-slide"><img src="img/virgen-cerrito.jpg"></div>
+      <div class="swiper-slide"><img src="img/huaytapallana.png"></div>
+      <div class="swiper-slide"><img src="img/warivilca.jpg"></div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<!-- FOOTER MODERNO -->
+<footer class="footer">
+  <div class="footer-container">
+    <h3>Turismo Huancayo</h3>
+    <p>Explora, descubre y vive la magia del Valle del Mantaro.</p>
+
+    <div class="social-icons">
+      <a href="#" target="_blank">📘</a>
+      <a href="#" target="_blank">📷</a>
+      <a href="#" target="_blank">🎬</a>
+      <a href="#" target="_blank">📱</a>
+    </div>
+
+    <p class="copy">© <span id="year"></span> Turismo Huancayo — Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- SIDEBAR CARRITO NUEVO -->
+<div id="sidebarCarrito" class="sidebar">
+  <h3>Carrito de compras</h3>
+  <button id="cerrarSidebar" class="close-btn">✖</button>
+
+  <ul id="listaCarrito" class="cart-list"></ul>
+
+  <div class="cart-footer">
+    <p id="total">Total: S/ 0</p>
+    <button class="btn-danger" onclick="vaciarCarrito()">Vaciar carrito</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+<script>
+new Swiper(".mySwiper", {
+  effect: "coverflow",
+  grabCursor: true,
+  centeredSlides: true,
+  slidesPerView: "auto",
+  coverflowEffect: { rotate:0, stretch:0, depth:200, modifier:2.5 },
+  autoplay: { delay:2500 },
+  loop:true,
+  pagination:{ el:".swiper-pagination" }
+});
+
+// footer dynamic year
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

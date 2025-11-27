@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros - Turismo Huancayo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="nosotros-body">
+
+<header class="navbar glass">
+  <h1 class="logo">
+  <a href="index.html" class="logo-link">Turismo Huancayo</a>
+</h1>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="lugares.html">Lugares</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a class="active" href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><button id="btnCarrito" class="btn-icon">🛒</button></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero-nosotros">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h2>Nosotros</h2>
+    <p>Promoviendo el turismo sostenible del Valle del Mantaro</p>
+  </div>
+</section>
+
+<section class="section about-section">
+  <div class="about-container">
+    <div class="about-text glass">
+      <p>Turismo Huancayo nació con el propósito de promover y difundir la riqueza cultural, natural y artística del Valle del Mantaro.</p>
+
+      <p>Fundado en 2025, este proyecto independiente se creó gracias a la pasión de jóvenes emprendedores interesados en impulsar el turismo local y apoyar a pequeños negocios y artesanos regionales.</p>
+
+      <p>Creemos que viajar es conectar, aprender y respetar; por eso trabajamos en mostrar experiencias auténticas, responsables y memorables.</p>
+
+      <p>Nuestra misión es fortalecer la identidad Wanka y posicionar a Huancayo como uno de los destinos turísticos más importantes del Perú.</p>
+    </div>
+
+    <img class="about-img" src="img/huaytapallana.png">
+  </div>
+</section>
+
+<!-- FOOTER MODERNO -->
+<footer class="footer">
+  <div class="footer-container">
+    <h3>Turismo Huancayo</h3>
+    <p>Explora, descubre y vive la magia del Valle del Mantaro.</p>
+
+    <div class="social-icons">
+      <a href="#" target="_blank">📘</a>
+      <a href="#" target="_blank">📷</a>
+      <a href="#" target="_blank">🎬</a>
+      <a href="#" target="_blank">📱</a>
+    </div>
+
+    <p class="copy">© <span id="year"></span> Turismo Huancayo — Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- SIDEBAR CARRITO -->
+<div id="sidebarCarrito" class="sidebar">
+  <h3>Carrito de compras</h3>
+  <button id="cerrarSidebar" class="close-btn">✖</button>
+
+  <ul id="listaCarrito" class="cart-list"></ul>
+
+  <div class="cart-footer">
+    <p id="total">Total: S/ 0</p>
+    <button class="btn-danger" onclick="vaciarCarrito()">Vaciar carrito</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

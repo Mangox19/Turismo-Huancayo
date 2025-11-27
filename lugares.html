@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lugares Turísticos de Huancayo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="lugares-body">
+
+<header class="navbar glass">
+  <h1 class="logo">
+  <a href="index.html" class="logo-link">Turismo Huancayo</a>
+</h1>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a class="active" href="lugares.html">Lugares</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><button id="btnCarrito" class="btn-icon">🛒</button></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero-lugares">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h2>Lugares para Visitar</h2>
+    <p>Descubre lo mejor del Valle del Mantaro</p>
+  </div>
+</section>
+
+<section class="section lugares-section">
+
+  <!-- Buscador + filtro distrito -->
+  <div class="filter-container">
+    <input type="text" id="buscador" placeholder="Buscar lugar..." onkeyup="buscarLugar()">
+
+    <div class="chips">
+      <button onclick="filtrarDistrito('')" class="chip active-chip">Todos</button>
+      <button onclick="filtrarDistrito('Huancayo')" class="chip">Huancayo</button>
+      <button onclick="filtrarDistrito('El Tambo')" class="chip">El Tambo</button>
+      <button onclick="filtrarDistrito('Huancán')" class="chip">Huancán</button>
+      <button onclick="filtrarDistrito('Sicaya')" class="chip">Sicaya</button>
+    </div>
+  </div>
+
+  <!-- Filtro Categoría -->
+  <div class="categoria-filtros">
+    <button class="categoria-chip active-cat" onclick="filtrarCategoria('todos')">Todos</button>
+    <button class="categoria-chip" onclick="filtrarCategoria('lugares')">Lugares turísticos</button>
+    <button class="categoria-chip" onclick="filtrarCategoria('artesanias')">Artesanías</button>
+    <button class="categoria-chip" onclick="filtrarCategoria('restaurantes')">Restaurantes</button>
+    <button class="categoria-chip" onclick="filtrarCategoria('hoteles')">Hoteles</button>
+    <button class="categoria-chip" onclick="filtrarCategoria('agencias')">Agencias</button>
+  </div>
+
+  <div id="listadoLugares" class="card-container fade"></div>
+
+  <section class="section">
+    <h2 class="title">Artesanía y Cultura</h2>
+    <div id="artesaniasContainer" class="card-container"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="title">Restaurantes Recomendados</h2>
+    <div id="restaurantesContainer" class="card-container"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="title">Hoteles en Huancayo</h2>
+    <div id="hotelesContainer" class="card-container"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="title">Agencias de Turismo</h2>
+    <div id="agenciasContainer" class="card-container"></div>
+  </section>
+
+</section>
+
+<!-- FOOTER MODERNO -->
+<footer class="footer">
+  <div class="footer-container">
+    <h3>Turismo Huancayo</h3>
+    <p>Explora, descubre y vive la magia del Valle del Mantaro.</p>
+
+    <div class="social-icons">
+      <a href="#" target="_blank">📘</a>
+      <a href="#" target="_blank">📷</a>
+      <a href="#" target="_blank">🎬</a>
+      <a href="#" target="_blank">📱</a>
+    </div>
+
+    <p class="copy">© <span id="year"></span> Turismo Huancayo — Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- SIDEBAR CARRITO -->
+<div id="sidebarCarrito" class="sidebar">
+  <h3>Carrito de compras</h3>
+  <button id="cerrarSidebar" class="close-btn">✖</button>
+  <ul id="listaCarrito" class="cart-list"></ul>
+  <div class="cart-footer">
+    <p id="total">Total: S/ 0</p>
+    <button class="btn-danger" onclick="vaciarCarrito()">Vaciar carrito</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
